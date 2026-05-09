@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSHS Summer Plan 2026 — Grade 9 → 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e17;
+    --bg2: #111827;
+    --bg3: #1a2235;
+    --border: #232d42;
+    --border2: #2d3a52;
+    --text: #e8edf5;
+    --text2: #8a9bb8;
+    --text3: #556070;
+    --stat: #f59e0b;
+    --stat-bg: rgba(245,158,11,0.12);
+    --stat-border: rgba(245,158,11,0.25);
+    --math: #60a5fa;
+    --math-bg: rgba(96,165,250,0.12);
+    --math-border: rgba(96,165,250,0.25);
+    --chem: #34d399;
+    --chem-bg: rgba(52,211,153,0.12);
+    --chem-border: rgba(52,211,153,0.25);
+    --phys: #f87171;
+    --phys-bg: rgba(248,113,113,0.12);
+    --phys-border: rgba(248,113,113,0.25);
+    --g9: #818cf8;
+    --g9-bg: rgba(129,140,248,0.12);
+    --g10: #34d399;
+    --g10-bg: rgba(52,211,153,0.12);
+    --accent: #6366f1;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 3rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    opacity: 0.8;
+  }
+
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .header h1 span {
+    background: linear-gradient(135deg, var(--stat) 0%, var(--accent) 50%, var(--math) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .meta-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    background: var(--bg2);
+    letter-spacing: 0.05em;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .tab-btn:hover { color: var(--text2); }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* TOPIC GRID */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) { .topic-grid { grid-template-columns: 1fr; } }
+
+  .topic-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+
+  .topic-card:hover { border-color: var(--border2); }
+
+  .topic-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .subject-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .subject-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex: 1;
+  }
+
+  .subject-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-stat { background: var(--stat-bg); color: var(--stat); border: 1px solid var(--stat-border); }
+  .badge-math { background: var(--math-bg); color: var(--math); border: 1px solid var(--math-border); }
+  .badge-chem { background: var(--chem-bg); color: var(--chem); border: 1px solid var(--chem-border); }
+  .badge-phys { background: var(--phys-bg); color: var(--phys); border: 1px solid var(--phys-border); }
+
+  .topic-list { list-style: none; }
+
+  .topic-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.4;
+  }
+
+  .topic-item:last-child { border-bottom: none; }
+
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+    letter-spacing: 0.04em;
+  }
+
+  .pill-g9 { background: var(--g9-bg); color: var(--g9); border: 1px solid rgba(129,140,248,0.2); }
+  .pill-g10 { background: var(--g10-bg); color: var(--g10); border: 1px solid rgba(52,211,153,0.2); }
+
+  .source-note {
+    margin-top: 0.75rem;
+    padding: 6px 10px;
+    background: rgba(255,255,255,0.02);
+    border-left: 2px solid var(--border2);
+    border-radius: 0 4px 4px 0;
+    font-size: 10.5px;
+    color: var(--text3);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* WEEK BLOCKS */
+  .month-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.75rem;
+    opacity: 0.7;
+  }
+
+  .month-label:not(:first-child) { margin-top: 2rem; }
+
+  .week-block {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .week-block:hover { border-color: var(--border2); }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.85rem 1.25rem;
+    cursor: pointer;
+    background: var(--bg2);
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .week-header:hover { background: var(--bg3); }
+
+  .week-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    min-width: 52px;
+    letter-spacing: 0.05em;
+  }
+
+  .week-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .week-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+
+  .wtag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .wtag-s { background: var(--stat-bg); color: var(--stat); }
+  .wtag-m { background: var(--math-bg); color: var(--math); }
+  .wtag-c { background: var(--chem-bg); color: var(--chem); }
+  .wtag-p { background: var(--phys-bg); color: var(--phys); }
+
+  .week-chevron {
+    font-size: 16px;
+    color: var(--text3);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+
+  .week-chevron.open { transform: rotate(180deg); }
+
+  .week-body {
+    display: none;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+    background: rgba(10,14,23,0.6);
+  }
+
+  .week-body.open { display: block; }
+
+  .day-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 12px;
+    align-items: flex-start;
+  }
+
+  .day-row:last-of-type { margin-bottom: 0; }
+
+  .day-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text3);
+    padding-top: 3px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .day-content { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
+
+  .day-chip {
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    line-height: 1.45;
+  }
+
+  .chip-s { background: var(--stat-bg); color: var(--stat); border: 1px solid var(--stat-border); }
+  .chip-m { background: var(--math-bg); color: var(--math); border: 1px solid var(--math-border); }
+  .chip-c { background: var(--chem-bg); color: var(--chem); border: 1px solid var(--chem-border); }
+  .chip-p { background: var(--phys-bg); color: var(--phys); border: 1px solid var(--phys-border); }
+  .chip-r { background: rgba(255,255,255,0.04); color: var(--text3); border: 1px solid var(--border); }
+
+  .week-tip {
+    margin-top: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    background: rgba(99,102,241,0.07);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 6px;
+    font-size: 11.5px;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+
+  /* TIPS GRID */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 640px) { .tips-grid { grid-template-columns: 1fr; } }
+
+  .tip-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .tip-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .tip-card p {
+    font-size: 12.5px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+
+  /* INFO NOTE */
+  .info-note {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 1.25rem;
+    padding: 8px 12px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    line-height: 1.5;
+  }
+
+  .plan-intro {
+    font-size: 12.5px;
+    color: var(--text2);
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <p class="header-label">Philippine Science High School · Central Luzon Campus</p>
+    <h1>PSHS <span>Summer Plan</span><br>Grade 9 → 10</h1>
+    <div class="header-meta">
+      <span class="meta-chip">SY 2025–2026</span>
+      <span class="meta-chip">3–4 hrs / day</span>
+      <span class="meta-chip">8 weeks</span>
+      <span class="meta-chip">Mixed approach</span>
+      <span class="meta-chip">Statistics priority</span>
+      <span class="meta-chip">Gr9 prereqs → Gr10 advance</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="sw('topics',this)">Topic Lists</button>
+    <button class="tab-btn" onclick="sw('plan',this)">Weekly Plan</button>
+    <button class="tab-btn" onclick="sw('tips',this)">Study Tips</button>
+  </div>
+
+  <!-- ═══ TOPICS PANEL ═══ -->
+  <div class="panel active" id="panel-topics">
+    <div class="info-note">
+      <strong style="color:var(--g9)">Gr9</strong> = prerequisite review (only what's needed as a direct on-ramp) &nbsp;·&nbsp;
+      <strong style="color:var(--g10)">Gr10</strong> = advance topic (new content not yet studied)
+    </div>
+    <div class="topic-grid">
+
+      <!-- STATISTICS -->
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="subject-dot" style="background:var(--stat)"></div>
+          <span class="subject-title" style="color:var(--stat)">Statistics 1 → 2</span>
+          <span class="subject-badge badge-stat">PRIORITY</span>
+        </div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Bivariate quantitative data — scatterplots, correlation (r)</li>
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Sampling distributions &amp; CLT — conceptual review</li>
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Hypothesis testing skeleton — H₀, Hₐ, p-value, Type I &amp; II errors</li>
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>t-tests &amp; inference about means — rapid consolidation</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Simple linear regression — OLS, slope, intercept, R²</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Residuals, regression diagnostics, conditions for inference</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Inference for regression — t-test &amp; CI for slope (β₁)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Multiple linear regression — interpreting coefficients, R²adj</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>One-way ANOVA — F-statistic, between vs within group variance</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Post-hoc tests — Tukey HSD, Bonferroni correction</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Two-way ANOVA — main effects &amp; interaction effects</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Chi-square goodness of fit test</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Chi-square test for independence (two-way tables)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Non-parametric tests — Mann-Whitney U, Kruskal-Wallis</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Experimental design — CRD, RCBD, factorial designs</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>★ Tools: R Studio, OPENSTAT, Excel (Data Analysis ToolPak)</li>
+        </ul>
+        <div class="source-note">Sources: Stat 1 syllabus (uploaded SY 2025–26); Stat 2 from PSHS learning guide structure and standard Gr10 progression.</div>
+      </div>
+
+      <!-- MATH -->
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="subject-dot" style="background:var(--math)"></div>
+          <span class="subject-title" style="color:var(--math)">Math 3 → Math 4</span>
+          <span class="subject-badge badge-math">PRE-CALCULUS</span>
+        </div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Functions — types, graphs, transformations (rapid review)</li>
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Inverse functions &amp; exponential/logarithmic functions</li>
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Sequences, series &amp; binomial theorem — consolidation</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Angles in standard position, radian measure, unit circle</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Circular &amp; trig functions — sin, cos, tan, csc, sec, cot</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Graphs of trig functions — amplitude, period, phase shift</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Trig identities — Pythagorean, sum/difference, double-angle, half-angle</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Inverse trig functions &amp; solving trig equations</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Law of sines &amp; cosines — oblique triangles, ambiguous case</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Conic sections — parabola (standard form, vertex, focus, directrix)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Conic sections — ellipse (foci, vertices, axes)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Conic sections — hyperbola (foci, asymptotes)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Identifying conics from general 2nd-degree equations</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Systems of nonlinear equations</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Mathematical induction — summation proofs, divisibility</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Polar coordinate system — plotting, converting, polar graphs</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>★ Tools: GeoGebra, Desmos</li>
+        </ul>
+        <div class="source-note">Sources: M3 syllabus (uploaded SY 2025–26); Math 4 confirmed as "Advanced Algebra &amp; Trigonometry" via PSHS curriculum blog; consistent with DepEd Pre-Calculus curriculum guide.</div>
+      </div>
+
+      <!-- CHEMISTRY -->
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="subject-dot" style="background:var(--chem)"></div>
+          <span class="subject-title" style="color:var(--chem)">Chemistry 1 → 2</span>
+          <span class="subject-badge badge-chem">GENERAL CHEM 2</span>
+        </div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Chemical bonding &amp; IMF — rapid review (for organic hybridization)</li>
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Stoichiometry &amp; balanced equations (for kinetics &amp; equilibrium)</li>
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Redox reactions &amp; oxidation states (for electrochemistry)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Organic chemistry — carbon hybridization (sp, sp², sp³)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Functional groups — alcohols, aldehydes, ketones, carboxylic acids, esters, amines</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>IUPAC nomenclature of organic compounds</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Organic reactions — addition, substitution, elimination, condensation</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Chemical kinetics — rate of reaction, rate laws, reaction order</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Collision theory &amp; Arrhenius equation; activation energy</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Integrated rate laws (0th, 1st, 2nd order); half-life of reactions</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Catalysis — homogeneous &amp; heterogeneous</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Chemical equilibrium — Kc, Kp, Qc; Le Chatelier's principle</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Acids &amp; bases — pH, pOH, Ka, Kb, buffers, Henderson-Hasselbalch</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Electrochemistry — galvanic cells, standard electrode potentials (E°cell)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Nernst equation, electrolysis &amp; corrosion</li>
+        </ul>
+        <div class="source-note">Sources: Chem 1 syllabus (uploaded SY 2025–26); Chem 2 confirmed from PSHS Scribd document "Chemistry 2 Curriculum Overview": Q1 organic, Q2 kinetics, Q3 equilibrium, Q4 acids/bases &amp; electrochemistry.</div>
+      </div>
+
+      <!-- PHYSICS -->
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="subject-dot" style="background:var(--phys)"></div>
+          <span class="subject-title" style="color:var(--phys)">Physics 1 → 2</span>
+          <span class="subject-badge badge-phys">E&amp;M + WAVES + OPTICS</span>
+        </div>
+        <ul class="topic-list">
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Wave properties — frequency, wavelength, amplitude, speed</li>
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Basic electricity — Ohm's law, series &amp; parallel circuits</li>
+          <li class="topic-item"><span class="pill pill-g9">Gr9</span>Reflection &amp; refraction — Snell's law (for geometric optics)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Simple harmonic motion — Hooke's law, springs, pendulums; x(t), v(t), a(t); energy in SHM</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Wave superposition, interference (constructive &amp; destructive), standing waves</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Doppler effect &amp; resonance</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Geometric optics — mirrors (plane, concave, convex); ray diagrams; mirror equation</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Lenses — converging &amp; diverging; lens equation &amp; magnification</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Physical optics — Young's double-slit, diffraction gratings, thin-film interference</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Electrostatics — Coulomb's law, electric field E, electric potential V</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Capacitance — parallel plate, energy stored (U = ½CV²)</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Advanced circuits — Kirchhoff's laws (KVL &amp; KCL), multi-loop circuits</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Magnetism — B field, right-hand rule, force on moving charges &amp; currents</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>EM induction — Faraday's law, Lenz's law, motional EMF</li>
+          <li class="topic-item"><span class="pill pill-g10">Gr10</span>Generators, motors &amp; transformers</li>
+        </ul>
+        <div class="source-note">Sources: Physics 1 topics from PSHS standard Gr9 curriculum; Physics 2 consistent with PSHS Gr10 physics progression confirmed via PSHS curriculum framework and subject matrix.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ WEEKLY PLAN PANEL ═══ -->
+  <div class="panel" id="panel-plan">
+    <div class="legend">
+      <span class="legend-item"><span class="legend-dot" style="background:var(--stat)"></span>Statistics</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--math)"></span>Math 4</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--chem)"></span>Chemistry 2</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--phys)"></span>Physics 2</span>
+      <span class="legend-item"><span class="pill pill-g9" style="font-size:10px">Gr9</span>Prerequisite review</span>
+      <span class="legend-item"><span class="pill pill-g10" style="font-size:10px">Gr10</span>Advance topic</span>
+    </div>
+    <p class="plan-intro">3–4 hrs/day. Each week pairs the minimum Gr9 review needed with the Gr10 topic it unlocks. Click any week to expand.</p>
+
+    <p class="month-label">Month 1 — Statistics priority + Physics 2 foundations</p>
+
+    <!-- W1 -->
+    <div class="week-block">
+      <div class="week-header" onclick="tw('1')">
+        <span class="week-num">WEEK 01</span>
+        <span class="week-title">Stat prerequisite consolidation → Simple linear regression</span>
+        <span class="week-tags"><span class="wtag wtag-s">Stat</span><span class="wtag wtag-m">Math</span></span>
+        <span class="week-chevron" id="cv1">▾</span>
+      </div>
+      <div class="week-body" id="wb1">
+        <div class="day-row"><span class="day-label">Mon</span><div class="day-content"><span class="day-chip chip-s">Gr9 Stat: Scatterplots &amp; correlation (r) — fast review using Excel; bivariate data</span></div></div>
+        <div class="day-row"><span class="day-label">Tue</span><div class="day-content"><span class="day-chip chip-s">Gr9 Stat: CLT &amp; hypothesis testing skeleton — H₀, Hₐ, p-value; t-test recap</span></div></div>
+        <div class="day-row"><span class="day-label">Wed</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Simple linear regression — OLS method, slope &amp; intercept, R²</span></div></div>
+        <div class="day-row"><span class="day-label">Thu</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Residuals, residual plots, regression conditions (linearity, normality, equal variance)</span></div></div>
+        <div class="day-row"><span class="day-label">Fri</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Inference for regression — t-test for slope, confidence interval for β₁</span></div></div>
+        <div class="day-row"><span class="day-label">Sat</span><div class="day-content"><span class="day-chip chip-m">Gr9 Math: Functions, inverse functions, exp &amp; log — fast review for Math 4 readiness</span></div></div>
+        <div class="day-row"><span class="day-label">Sun</span><div class="day-content"><span class="day-chip chip-r">Rest / light review</span></div></div>
+        <div class="week-tip">💡 Regression is an extension of correlation — same data, deeper question. The t-test for slope uses the same machinery as your Gr9 t-test for means. Master that connection and the new content clicks instantly. Run everything in R Studio and Excel side by side.</div>
+      </div>
+    </div>
+
+    <!-- W2 -->
+    <div class="week-block">
+      <div class="week-header" onclick="tw('2')">
+        <span class="week-num">WEEK 02</span>
+        <span class="week-title">Multiple regression + ANOVA + SHM &amp; wave interference</span>
+        <span class="week-tags"><span class="wtag wtag-s">Stat</span><span class="wtag wtag-p">Phys</span></span>
+        <span class="week-chevron" id="cv2">▾</span>
+      </div>
+      <div class="week-body" id="wb2">
+        <div class="day-row"><span class="day-label">Mon</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Multiple linear regression — R²adj, interpreting multiple coefficients, multicollinearity intro</span></div></div>
+        <div class="day-row"><span class="day-label">Tue</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: One-way ANOVA — F-statistic, between vs within group variance; ANOVA table</span></div></div>
+        <div class="day-row"><span class="day-label">Wed</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Post-hoc tests — Tukey HSD &amp; Bonferroni; when &amp; why they're used</span></div></div>
+        <div class="day-row"><span class="day-label">Thu</span><div class="day-content"><span class="day-chip chip-p">Gr9 Phys: Wave properties rapid review → Gr10: Simple harmonic motion — Hooke's law, springs, pendulums, energy in SHM</span></div></div>
+        <div class="day-row"><span class="day-label">Fri</span><div class="day-content"><span class="day-chip chip-p">Gr10 Phys: x(t), v(t), a(t) equations for SHM — period, frequency, amplitude relationships</span></div></div>
+        <div class="day-row"><span class="day-label">Sat</span><div class="day-content"><span class="day-chip chip-p">Gr10 Phys: Wave superposition &amp; interference — constructive/destructive; standing waves, nodes, antinodes</span></div></div>
+        <div class="day-row"><span class="day-label">Sun</span><div class="day-content"><span class="day-chip chip-r">Rest / light review</span></div></div>
+        <div class="week-tip">💡 ANOVA insight: you're asking "is variance BETWEEN groups bigger than variance WITHIN groups?" — that's the whole F-ratio. For SHM: draw x–t, v–t, and a–t graphs for a spring — the phase relationships between them are the key insight for everything that follows.</div>
+      </div>
+    </div>
+
+    <!-- W3 -->
+    <div class="week-block">
+      <div class="week-header" onclick="tw('3')">
+        <span class="week-num">WEEK 03</span>
+        <span class="week-title">Chi-square &amp; non-parametric tests + Optics</span>
+        <span class="week-tags"><span class="wtag wtag-s">Stat</span><span class="wtag wtag-p">Phys</span></span>
+        <span class="week-chevron" id="cv3">▾</span>
+      </div>
+      <div class="week-body" id="wb3">
+        <div class="day-row"><span class="day-label">Mon</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Two-way ANOVA — main effects &amp; interaction effects; interaction plots</span></div></div>
+        <div class="day-row"><span class="day-label">Tue</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Chi-square goodness of fit; chi-square test for independence (two-way tables)</span></div></div>
+        <div class="day-row"><span class="day-label">Wed</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Non-parametric tests — Mann-Whitney U, Kruskal-Wallis; when to use vs parametric equivalents</span></div></div>
+        <div class="day-row"><span class="day-label">Thu</span><div class="day-content"><span class="day-chip chip-p">Gr9 Phys: Snell's law review → Gr10: Geometric optics — plane, concave, convex mirrors; mirror equation &amp; magnification</span></div></div>
+        <div class="day-row"><span class="day-label">Fri</span><div class="day-content"><span class="day-chip chip-p">Gr10 Phys: Lenses — converging &amp; diverging; lens equation &amp; magnification; ray diagrams for all cases</span></div></div>
+        <div class="day-row"><span class="day-label">Sat</span><div class="day-content"><span class="day-chip chip-p">Gr10 Phys: Physical optics — Young's double-slit; diffraction gratings; thin-film interference</span></div></div>
+        <div class="day-row"><span class="day-label">Sun</span><div class="day-content"><span class="day-chip chip-r">Rest / catch-up</span></div></div>
+        <div class="week-tip">💡 Chi-square tests always compare observed vs expected — keep that frame clear. For optics: memorize the sign convention once, then all mirror &amp; lens equations are the same formula. Draw ray diagrams before touching equations every time.</div>
+      </div>
+    </div>
+
+    <!-- W4 -->
+    <div class="week-block">
+      <div class="week-header" onclick="tw('4')">
+        <span class="week-num">WEEK 04</span>
+        <span class="week-title">Experimental design + Electrostatics &amp; circuits + Unit circle intro</span>
+        <span class="week-tags"><span class="wtag wtag-s">Stat</span><span class="wtag wtag-p">Phys</span><span class="wtag wtag-m">Math</span></span>
+        <span class="week-chevron" id="cv4">▾</span>
+      </div>
+      <div class="week-body" id="wb4">
+        <div class="day-row"><span class="day-label">Mon</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Experimental design — CRD, RCBD; factorial designs; replication &amp; blocking</span></div></div>
+        <div class="day-row"><span class="day-label">Tue</span><div class="day-content"><span class="day-chip chip-s">Gr10 Stat: Full Stat 2 mixed problem set in R Studio — regression → ANOVA → chi-square pipeline</span></div></div>
+        <div class="day-row"><span class="day-label">Wed</span><div class="day-content"><span class="day-chip chip-p">Gr9 Phys: Ohm's law review → Gr10: Electrostatics — Coulomb's law, electric field E, electric potential V</span></div></div>
+        <div class="day-row"><span class="day-label">Thu</span><div class="day-content"><span class="day-chip chip-p">Gr10 Phys: Capacitance — parallel plate capacitor, energy stored (U = ½CV²); capacitors in series &amp; parallel</span></div></div>
+        <div class="day-row"><span class="day-label">Fri</span><div class="day-content"><span class="day-chip chip-p">Gr10 Phys: Advanced circuits — Kirchhoff's KVL &amp; KCL; solving multi-loop circuits; power dissipation</span></div></div>
+        <div class="day-row"><span class="day-label">Sat</span><div class="day-content"><span class="day-chip chip-m">Gr9 Math: Sequences &amp; binomial review → Gr10 Math: Unit circle, radian measure, angles in standard position</span></div></div>
+        <div class="day-row"><span class="day-label">Sun</span><div class="day-content"><span class="day-chip chip-r">Rest / light review</span></div></div>
+        <div class="week-tip">💡 Kirchhoff's laws: assign current directions and loop directions BEFORE writing equations. KCL = conservation of charge, KVL = conservation of energy — knowing WHY the rules work makes them far easier to apply correctly.</div>
+      </div>
+    </div>
+
+    <p class="month-label">Month 2 — Math 4 (Pre-Calculus) + Chemistry 2 + Physics 2 completion</p>
+
+    <!-- W5 -->
+    <div class="week-block">
+      <div class="week-header" onclick="tw('5')">
+        <span class="week-num">WEEK 05</span>
+        <span class="week-title">Trig functions &amp; identities + Magnetism &amp; EM induction</span>
+        <span class="week-tags"><span class="wtag wtag-m">Math</span><span class="wtag wtag-p">Phys</span></span>
+        <span class="week-chevron" id="cv5">▾</span>
+      </div>
+      <div class="week-body" id="wb5">
+        <div class="day-row"><span class="day-label">Mon</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Circular functions — sin, cos, tan, csc, sec, cot; unit circle definitions; exact values at special angles</span></div></div>
+        <div class="day-row"><span class="day-label">Tue</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Graphs of trig functions — amplitude, period, phase shift, vertical shift for all 6 functions</span></div></div>
+        <div class="day-row"><span class="day-label">Wed</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Trig identities — Pythagorean, sum/difference, double-angle, half-angle; proving identities</span></div></div>
+        <div class="day-row"><span class="day-label">Thu</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Solving trig equations; inverse trig functions (arcsin, arccos, arctan)</span></div></div>
+        <div class="day-row"><span class="day-label">Fri</span><div class="day-content"><span class="day-chip chip-p">Gr10 Phys: Magnetism — B field, right-hand rule, force on moving charge (F = qv×B), force on current-carrying wire</span></div></div>
+        <div class="day-row"><span class="day-label">Sat</span><div class="day-content"><span class="day-chip chip-p">Gr10 Phys: EM induction — Faraday's law, Lenz's law, motional EMF; generators, motors &amp; transformers</span></div></div>
+        <div class="day-row"><span class="day-label">Sun</span><div class="day-content"><span class="day-chip chip-r">Rest / light review</span></div></div>
+        <div class="week-tip">💡 Unit circle = backbone of all Math 4. Know it cold. Every identity, equation, and graph is the unit circle in disguise. For magnetism: the right-hand rule has three variations — practice each one until it's automatic. Faraday's law: the key word is "CHANGING" flux — a static B field induces nothing.</div>
+      </div>
+    </div>
+
+    <!-- W6 -->
+    <div class="week-block">
+      <div class="week-header" onclick="tw('6')">
+        <span class="week-num">WEEK 06</span>
+        <span class="week-title">Laws of sines/cosines + Conics + Organic chemistry</span>
+        <span class="week-tags"><span class="wtag wtag-m">Math</span><span class="wtag wtag-c">Chem</span></span>
+        <span class="week-chevron" id="cv6">▾</span>
+      </div>
+      <div class="week-body" id="wb6">
+        <div class="day-row"><span class="day-label">Mon</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Law of sines — solving oblique triangles, ambiguous case (SSA); law of cosines</span></div></div>
+        <div class="day-row"><span class="day-label">Tue</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Conic sections — parabola (standard form, vertex, focus, directrix); converting to/from general form</span></div></div>
+        <div class="day-row"><span class="day-label">Wed</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Ellipse &amp; hyperbola — standard forms, foci, vertices, axes, asymptotes; identifying conics by discriminant</span></div></div>
+        <div class="day-row"><span class="day-label">Thu</span><div class="day-content"><span class="day-chip chip-c">Gr9 Chem: Bonding &amp; IMF review → Gr10: Organic chemistry — carbon hybridization (sp, sp², sp³); structural vs molecular formula</span></div></div>
+        <div class="day-row"><span class="day-label">Fri</span><div class="day-content"><span class="day-chip chip-c">Gr10 Chem: Functional groups — alcohols, aldehydes, ketones, carboxylic acids, esters, amines; IUPAC naming</span></div></div>
+        <div class="day-row"><span class="day-label">Sat</span><div class="day-content"><span class="day-chip chip-c">Gr10 Chem: Organic reactions — addition (alkenes), substitution (alkanes), elimination, condensation (esters, amides)</span></div></div>
+        <div class="day-row"><span class="day-label">Sun</span><div class="day-content"><span class="day-chip chip-r">Rest / catch-up</span></div></div>
+        <div class="week-tip">💡 For conics: always complete the square to get standard form — that skill alone solves 80% of conic problems. For organic: build a functional group reference card as you go and don't move on until you can name and draw each one from memory.</div>
+      </div>
+    </div>
+
+    <!-- W7 -->
+    <div class="week-block">
+      <div class="week-header" onclick="tw('7')">
+        <span class="week-num">WEEK 07</span>
+        <span class="week-title">Math induction &amp; polar + Chemical kinetics &amp; equilibrium</span>
+        <span class="week-tags"><span class="wtag wtag-m">Math</span><span class="wtag wtag-c">Chem</span></span>
+        <span class="week-chevron" id="cv7">▾</span>
+      </div>
+      <div class="week-body" id="wb7">
+        <div class="day-row"><span class="day-label">Mon</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Systems of nonlinear equations — substitution &amp; graphical methods; applications with conics</span></div></div>
+        <div class="day-row"><span class="day-label">Tue</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Mathematical induction — base case &amp; inductive step; proving summation formulas &amp; divisibility</span></div></div>
+        <div class="day-row"><span class="day-label">Wed</span><div class="day-content"><span class="day-chip chip-m">Gr10 Math: Polar coordinate system — plotting, converting polar↔rectangular, polar graphs (circles, roses, limaçons)</span></div></div>
+        <div class="day-row"><span class="day-label">Thu</span><div class="day-content"><span class="day-chip chip-c">Gr9 Chem: Stoichiometry review → Gr10: Chemical kinetics — rate laws, reaction order, rate constant k</span></div></div>
+        <div class="day-row"><span class="day-label">Fri</span><div class="day-content"><span class="day-chip chip-c">Gr10 Chem: Arrhenius equation; integrated rate laws (0th, 1st, 2nd order); half-life of reactions; catalysis types</span></div></div>
+        <div class="day-row"><span class="day-label">Sat</span><div class="day-content"><span class="day-chip chip-c">Gr10 Chem: Chemical equilibrium — Kc, Kp, Qc; Le Chatelier's principle — concentration, temp, pressure effects</span></div></div>
+        <div class="day-row"><span class="day-label">Sun</span><div class="day-content"><span class="day-chip chip-r">Rest / light review</span></div></div>
+        <div class="week-tip">💡 Mathematical induction: the structure is always identical — prove P(1), assume P(k), prove P(k+1). For kinetics: determine reaction order from experimental data BEFORE plugging into any formula. Le Chatelier: identify WHAT is disturbed → WHICH direction equilibrium shifts → HOW concentrations change. Three steps, every time.</div>
+      </div>
+    </div>
+
+    <!-- W8 -->
+    <div class="week-block">
+      <div class="week-header" onclick="tw('8')">
+        <span class="week-num">WEEK 08</span>
+        <span class="week-title">Acids &amp; bases + Electrochemistry + Full timed review — all subjects</span>
+        <span class="week-tags"><span class="wtag wtag-c">Chem</span><span class="wtag wtag-s">Stat</span><span class="wtag wtag-m">Math</span><span class="wtag wtag-p">Phys</span></span>
+        <span class="week-chevron" id="cv8">▾</span>
+      </div>
+      <div class="week-body" id="wb8">
+        <div class="day-row"><span class="day-label">Mon</span><div class="day-content"><span class="day-chip chip-c">Gr10 Chem: Acids &amp; bases — pH/pOH, Ka/Kb, strong vs weak, buffer solutions, Henderson-Hasselbalch equation</span></div></div>
+        <div class="day-row"><span class="day-label">Tue</span><div class="day-content"><span class="day-chip chip-c">Gr9 Chem: Redox review → Gr10: Electrochemistry — galvanic cells, standard electrode potentials (E°cell = E°cathode − E°anode)</span></div></div>
+        <div class="day-row"><span class="day-label">Wed</span><div class="day-content"><span class="day-chip chip-c">Gr10 Chem: Nernst equation, electrolysis, Faradaic calculations, corrosion — full Chem 2 review</span></div></div>
+        <div class="day-row"><span class="day-label">Thu</span><div class="day-content"><span class="day-chip chip-m">Math 4 timed review: trig identities, conic sections, polar &amp; induction — full mixed problem set</span></div></div>
+        <div class="day-row"><span class="day-label">Fri</span><div class="day-content"><span class="day-chip chip-p">Physics 2 timed review: SHM, optics, electrostatics, circuits, magnetism &amp; EM induction — full mixed set</span></div></div>
+        <div class="day-row"><span class="day-label">Sat</span><div class="day-content"><span class="day-chip chip-s">Stat 2 timed review in R: regression → ANOVA → chi-square → non-parametric — full data-to-inference pipeline</span></div></div>
+        <div class="day-row"><span class="day-label">Sun</span><div class="day-content"><span class="day-chip chip-r">Done. Grade 10 starts with no surprises 🎉</span></div></div>
+        <div class="week-tip">💡 Final week = mini-exam week. Thu/Fri/Sat are timed problem sets under exam-like conditions. Identify gaps, fix them immediately. One focused hour on a specific weak spot beats three hours of general review.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TIPS PANEL ═══ -->
+  <div class="panel" id="panel-tips">
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h3>Why this structure works</h3>
+        <p>Every Gr9 topic included is a direct on-ramp to a Gr10 topic covered that same week. If you hit a Gr10 topic and feel lost, go back one step — the prerequisite is right there in the same week's schedule. Nothing is reviewed for its own sake.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Statistics 2 (priority subject)</h3>
+        <p>Stat 2 is heavily computation-based. Run every test in R Studio from Day 1 — don't wait until you're "ready." The workflow is always: load data → check conditions → run test → interpret output. Learn that pipeline deeply, and the specific tests become interchangeable.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Math 4 — unit circle first</h3>
+        <p>Everything in Math 4 trigonometry flows from the unit circle. Spend the first two days of Week 5 drilling it: angles in radians, exact values at 0, π/6, π/4, π/3, π/2, and their reflections. After that, every identity and graph is just the circle drawn differently.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Chemistry 2</h3>
+        <p>Organic is pattern recognition → build a functional group card. Kinetics is graph-based → always plot concentration vs time for each order. Equilibrium = ICE tables → practice 10 minimum. Electrochemistry: always write half-reactions before building the full cell equation.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Physics 2</h3>
+        <p>Physics 2 is about fields — electric, magnetic, and wave fields. Every problem: draw the diagram first (ray diagram, FBD, or field lines), then pick the equation. For magnetism, the right-hand rule has three forms — practice each until automatic. Use PhET Simulations for intuition before calculation.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Daily rhythm (3–4 hrs)</h3>
+        <p>15 min → review yesterday's key ideas. 35 min → watch/read new topic (video first, then notes). 90 min → solve problems. 20 min → self-quiz or flashcards. Rotate subjects daily. Saturday = longer practice + catch-up. Sunday = genuine rest, always.</p>
+      </div>
+      <div class="tip-card">
+        <h3>Free resources</h3>
+        <p><strong style="color:var(--stat)">Stat:</strong> StatQuest (YouTube), OpenIntro Statistics (free PDF), swirl package in R.<br>
+        <strong style="color:var(--math)">Math:</strong> 3Blue1Brown "Essence of Trig" (YouTube), GeoGebra, Desmos.<br>
+        <strong style="color:var(--chem)">Chem:</strong> Khan Academy Organic Chem, Crash Course Chemistry.<br>
+        <strong style="color:var(--phys)">Phys:</strong> PhET Simulations (phet.colorado.edu), Prof. Walter Lewin MIT lectures (YouTube).</p>
+      </div>
+      <div class="tip-card">
+        <h3>Weekly self-rating</h3>
+        <p>After each week, rate yourself 1–3 on every topic covered. Any topic rated 1 gets 30 min of targeted review at the start of the next week before moving on. Don't let gaps compound — in Math 4, a shaky unit circle destroys trig equations downstream.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+function sw(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function tw(n) {
+  var body = document.getElementById('wb' + n);
+  var chev = document.getElementById('cv' + n);
+  var isOpen = body.classList.toggle('open');
+  chev.classList.toggle('open', isOpen);
+}
+</script>
+</body>
+</html>
